@@ -16,6 +16,7 @@ ALL_COLUMNS = [
             "a_thaliana_locus",
             "a_thaliana_common_name",
             "description",
+            "blast2go_description",
             "coding_sequence",
             "e_value",
             "bit_score",
@@ -28,6 +29,9 @@ ALL_COLUMNS = [
             "enzyme_names",
             "interpro_ids"
         ]
+
+# description is the Arabidopsis top BLAST hit; the Blast2GO best-hit description is optional
+DEFAULT_COLUMNS = [column for column in ALL_COLUMNS if column != "blast2go_description"]
 
 def initialise_session_state():
     if "run_query" not in st.session_state:
@@ -80,7 +84,7 @@ def setup_sidebar():
 
     st.sidebar.multiselect(
         "Select columns to display:", ALL_COLUMNS, 
-        default=ALL_COLUMNS,
+        default=DEFAULT_COLUMNS,
         key="selected_columns")
 
 
@@ -194,12 +198,12 @@ def show_instructions():
 
         2. **Query Xerophyta gene ID:**
             - Enter one or more Xerophyta gene IDs, separated by commas or newlines.
-            - e.g. Xele.ptg000049l.138, Xele.ptg000049l.140 (_X. elegans_) or Xsch.v2.MJHO01000001.1.9 (_X. schlechteri_)
+            - e.g. Xele.ptg000049l.138, Xele.ptg000049l.140 (_X. elegans_), Xsch.v2.MJHO01000001.1.9 (_X. schlechteri_) or Xvis.ptg000005l.0001 (_X. viscosa_)
             
         3. **Query Arabidopsis homologue locus id:**
             - Enter one or more Arabidopsis locus IDs, separated by commas or newlines.
             - e.g. At5g65540, At5g58510
-            - _Arabidopsis_ homologues are currently only available for _X. elegans_
+            - _Arabidopsis_ homologues are not yet available for _X. humilis_
             > __note__: search terms are case-insensitive
 
         4. **Arabidopsis homologue common name:**

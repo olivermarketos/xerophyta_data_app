@@ -603,6 +603,7 @@ class DB():
             a_thaliana_locus = None
             a_thaliana_common_name = None
             description= None
+            blast2go_description = None
             e_value= None
             bit_score= None
             similarity= None
@@ -620,6 +621,7 @@ class DB():
             
             for annotation in gene.annotations:
                 description = annotation.description
+                blast2go_description = annotation.blast2go_description
                 e_value = annotation.e_value
                 bit_score = annotation.bit_score
                 similarity = annotation.similarity
@@ -640,6 +642,7 @@ class DB():
                 "a_thaliana_locus": a_thaliana_locus,
                 "a_thaliana_common_name": a_thaliana_common_name,
                 "description": description,
+                "blast2go_description": blast2go_description,
                 "coding_sequence": coding_sequence,
                 "e_value": e_value,
                 "bit_score": bit_score,

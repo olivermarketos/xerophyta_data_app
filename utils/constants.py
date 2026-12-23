@@ -79,4 +79,5 @@ GENE_SELECTION_OPTIONS = {
 EXAMPLE_GENE_IDS = {
     "X. elegans": "Xele.ptg000001l.1, Xele.ptg000001l.116",
     "X. schlechteri": "Xsch.v2.MJHO01000001.1.9, Xsch.v2.MJHO01000001.1.15",
+    "X. viscosa": "Xvis.ptg000005l.0001, Xvis.ptg000005l.0002",
 }
