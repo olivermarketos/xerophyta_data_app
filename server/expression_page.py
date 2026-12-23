@@ -271,7 +271,7 @@ def show_instructions():
             - e.g. Xele.ptg000049l.138, Xele.ptg000049l.140 (_X. elegans_) or Xsch.v2.MJHO01000001.1.9 (_X. schlechteri_)
         - **Arabidopsis homologue locus:** Provide an Arabidopsis locus ID 
             - e.g. At5g65540, At5g58510
-            - _Arabidopsis_ homologues are currently only available for _X. elegans_
+            - _Arabidopsis_ homologues are not yet available for _X. humilis_
         - **Arabidopsis homologue common name:** Provide an Arabidopsis common name
             - e.g expansin A4, auxin response factor 2
         - **Query by GO id:**

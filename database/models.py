@@ -126,8 +126,9 @@ class Annotation(Base):
     __tablename__ = "annotations"
     id = Column(Integer, primary_key=True)
     gene_id = Column(Integer, ForeignKey('genes.id'), nullable=False)
-    description = Column(Text, nullable=True)
+    description = Column(Text, nullable=True)  # Arabidopsis top BLAST hit
     e_value = Column(Float, nullable=True)
+    blast2go_description = Column(Text, nullable=True)  # Blast2GO best hit (any species)
     
 
     similarity = Column(Float, nullable=True)
@@ -135,6 +136,10 @@ class Annotation(Base):
     alignment_length = Column(Integer, nullable=True)
     positives = Column(Integer, nullable=True)
 
+
+    __table_args__ = (
+        Index('uq_annotations_gene_id', 'gene_id', unique=True),
+    )
 
     gene = relationship("Gene", back_populates="annotations") # creates a back reference to the gene table, so that we can access the gene object from the annotation object e.g annotation.gene
     
@@ -168,6 +173,10 @@ class GO(Base):
 
     annotations = relationship("Annotation", secondary=annotations_go, back_populates="go_ids")
 
+    __table_args__ = (
+        Index('uq_go_go_id', 'go_id', unique=True),
+    )
+
 # Enzyme Codes Table
 class EnzymeCode(Base):
     __tablename__ = 'enzyme_codes'
@@ -176,6 +185,10 @@ class EnzymeCode(Base):
     enzyme_name = Column(String, nullable=True)
 
     annotations = relationship("Annotation", secondary=annotations_enzyme_codes, back_populates="enzyme_codes")
+
+    __table_args__ = (
+        Index('uq_enzyme_codes_enzyme_code', 'enzyme_code', unique=True),
+    )
 
 # InterPro Table
 class InterPro(Base):
@@ -186,6 +199,10 @@ class InterPro(Base):
     interpro_go_name = Column(String, nullable=True)
 
     annotations = relationship("Annotation", secondary=annotations_interpro, back_populates="interpro_ids")
+
+    __table_args__ = (
+        Index('uq_interpro_interpro_id', 'interpro_id', unique=True),
+    )
 
 class Gene_expressions(Base):
     __tablename__ = "gene_expressions"
